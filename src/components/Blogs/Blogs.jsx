@@ -56,19 +56,14 @@ function Blogs() {
         const user = await authService.getCurrentUser();
 
         if (!cancelled) {
-          // Replace this check with your actual admin-role
-          // verification if getCurrentUser() returns any user.
           setAdmin(Boolean(user?.isAdmin));
         }
       } catch (error) {
-        console.error("Error verifying user:", error);
-
         if (!cancelled) {
           setAdmin(false);
         }
       }
     }
-
     verifyUser();
 
     return () => {
