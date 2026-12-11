@@ -32,7 +32,7 @@ function Page() {
 
         {/* Blog Section */}
         <section>
-          <div className="mb-8 flex items-end justify-between">
+          <div className="mb-4 flex items-end justify-between">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight text-gray-800">
                 Recent posts

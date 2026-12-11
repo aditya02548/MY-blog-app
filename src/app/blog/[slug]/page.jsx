@@ -30,9 +30,39 @@ export default function Page({ params }) {
     return <p>Loading...</p>;
   }
 
-  if (!response) {
-    return <p>Blog not found.</p>;
-  }
+
+if (!response) {
+  return (
+    <main className="flex min-h-[70vh] items-center justify-center px-6">
+      <div className="max-w-lg text-center">
+        <p className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-gray-400">
+          404 — Lost in Space
+        </p>
+
+        <h1 className="text-6xl font-bold tracking-tight text-gray-900 sm:text-8xl">
+          Oops<span className="text-indigo-500">.</span>
+        </h1>
+
+        <p className="mt-6 text-xl font-medium text-gray-800">
+          This page seems to have disappeared.
+        </p>
+
+        <p className="mt-3 leading-7 text-gray-500">
+          The blog you're looking for doesn't exist, may have been moved,
+          or is exploring somewhere else in the universe.
+        </p>
+
+        <a
+          href="/blogs"
+          className="mt-8 inline-flex items-center rounded-full bg-gray-900 px-7 py-3 text-sm font-medium text-white transition hover:bg-indigo-600"
+        >
+          Back to the blog →
+        </a>
+      </div>
+    </main>
+  );
+}
+
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">

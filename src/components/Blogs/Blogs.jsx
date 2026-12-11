@@ -56,13 +56,9 @@ function Blogs() {
         const user = await authService.getCurrentUser();
 
         if (!cancelled) {
-          // Replace this check with your actual admin-role
-          // verification if getCurrentUser() returns any user.
           setAdmin(Boolean(user?.isAdmin));
         }
       } catch (error) {
-        console.error("Error verifying user:", error);
-
         if (!cancelled) {
           setAdmin(false);
         }
@@ -91,11 +87,8 @@ function Blogs() {
         return;
       }
 
-      const imageID = await service.getAppwriteFileId(
-        blog.imageUrl
-      );
+      const imageID = await service.getAppwriteFileId(blog.imageUrl);
 
-      // Delete the image if one exists
       if (imageID) {
         await service.deleteFile(imageID);
       }
@@ -122,29 +115,93 @@ function Blogs() {
     router.push(`/edit/${id}`);
   };
 
+  // Loading state
   if (loading) {
-    return <p>Loading blogs...</p>;
+    return (
+      <main className="flex min-h-[65vh] items-center justify-center px-6">
+        <div className="text-center">
+          <div className="mx-auto mb-6 h-10 w-10 animate-spin rounded-full border-2 border-gray-200 border-t-gray-900" />
+
+          <p className="text-sm font-medium uppercase tracking-[0.25em] text-gray-400">
+            Exploring
+          </p>
+
+          <h2 className="mt-3 text-xl font-semibold tracking-tight text-gray-800">
+            Gathering thoughts and discoveries...
+          </h2>
+
+          <p className="mt-2 text-sm text-gray-500">
+            Preparing something interesting for you.
+          </p>
+        </div>
+      </main>
+    );
   }
 
+  // Empty state
   if (blogs.length === 0) {
-    return <p>No blogs found.</p>;
+    return (
+      <main className="flex min-h-[65vh] items-center justify-center px-6">
+        <div className="max-w-md text-center">
+          <div className="mb-6 text-5xl text-gray-300">✦</div>
+
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gray-400">
+            Nothing here yet
+          </p>
+
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-gray-900">
+            A quiet corner of the universe.
+          </h2>
+
+          <p className="mt-4 text-base leading-7 text-gray-500">
+            No articles have been published here yet. New ideas,
+            discoveries, and explorations will find their way here soon.
+          </p>
+
+          <a
+            href="/"
+            className="mt-8 inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 text-sm font-medium text-gray-800 transition duration-300 hover:border-gray-900 hover:bg-gray-900 hover:text-white"
+          >
+            Back to home <span>→</span>
+          </a>
+        </div>
+      </main>
+    );
   }
 
+  // Blog grid
   return (
-    <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {blogs.map((blog) => (
-        <BlogBox
-          key={blog.$id}
-          id={blog.$id}
-          imageurl={blog.imageUrl}
-          title={blog.title}
-          onClick={() => handleClick(blog.$id)}
-          handleDelete={handleDelete}
-          handleEdit={handleEdit}
-          editoptions={admin}
-        />
-      ))}
-    </section>
+    <main className="mx-auto max-w-7xl px-6 py-12">
+      <div className="mb-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gray-400">
+          Thoughts • Ideas • Discoveries
+        </p>
+
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          Explore the blog.
+        </h1>
+
+        <p className="mt-3 max-w-2xl text-base leading-7 text-gray-500">
+          A collection of things I've learned, built, questioned,
+          and explored along the way.
+        </p>
+      </div>
+
+      <section className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {blogs.map((blog) => (
+          <BlogBox
+            key={blog.$id}
+            id={blog.$id}
+            imageurl={blog.imageUrl}
+            title={blog.title}
+            onClick={() => handleClick(blog.$id)}
+            handleDelete={handleDelete}
+            handleEdit={handleEdit}
+            editoptions={admin}
+          />
+        ))}
+      </section>
+    </main>
   );
 }
 

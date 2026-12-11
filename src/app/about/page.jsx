@@ -1,6 +1,7 @@
+
 import React from "react";
 
-function page() {
+function Page() {
   return (
     <main className="mx-auto flex min-h-[70vh] max-w-5xl flex-col justify-center px-6 py-16">
       <div className="space-y-6">
@@ -12,7 +13,7 @@ function page() {
           {/* Image */}
           <div className="shrink-0">
             <img
-              src="https://fra.cloud.appwrite.io/v1/storage/buckets/6aa6df5000261e8da0c4/files/6aa6f36c002af0626e27/view?project=6a8afe49000862cfbaf7&impersonateuserid=&mode=admin"
+              src="https://cloud.appwrite.io/v1/storage/buckets/6b1c3b6e0021474fd15a/files/6b1c4a00003b7da5c52f/view?project=6b1c2ae40014679dfedb"
               alt="Aditya"
               className="h-64 w-64 rounded-lg object-cover"
             />
@@ -21,30 +22,46 @@ function page() {
           {/* Text */}
           <div className="space-y-5">
             <h1 className="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl">
-              Hi! I’m Aditya.
+              Hi! I'm Aditya.
             </h1>
 
             <p className="max-w-2xl text-lg leading-8 text-gray-600">
-              I’m a science student fascinated by mathematics, physics, and
-              computing.
+              I'm a science student with a deep curiosity about mathematics,
+              physics, and computing. I'm fascinated by how mathematical
+              ideas help us understand the natural world and how computation
+              allows us to explore it.
             </p>
 
             <p className="max-w-2xl text-lg leading-8 text-gray-600">
-              I love understanding how things work — from the fundamental laws
-              of nature to the systems and programs we build with computers.
+              Currently, I'm preparing for JEE, but my journey is about
+              more than an examination. I'm enjoying the process of learning
+              physics, especially classical mechanics, and discovering
+              the mathematical principles that describe the motion and
+              behaviour of the world around us.
             </p>
 
             <p className="max-w-2xl text-lg leading-8 text-gray-600">
-              I’m particularly passionate about{" "}
+              My interests include{" "}
               <span className="font-medium text-gray-900">
-                quantum science and computing
+                astrophysics, classical mechanics, physical chemistry,
+                and building mathematical and computational models
+                of physical phenomena.
               </span>
-              , artificial intelligence, and the mathematics behind them.
+              I enjoy using programming and mathematics to simulate
+              systems, explore physical ideas, and see how theoretical
+              concepts behave in practice.
             </p>
 
             <p className="max-w-2xl text-lg leading-8 text-gray-600">
-              This website is where I share what I learn, the things I build,
-              and the questions I explore along the way.
+              I believe learning science is not just about collecting
+              facts or memorising equations, but about understanding
+              the ideas, assumptions, and reasoning behind them.
+            </p>
+
+            <p className="max-w-2xl text-lg leading-8 text-gray-600">
+              This website is my personal space to document that journey —
+              sharing what I learn, the things I build, ideas I explore,
+              and questions I haven't found answers to yet.
             </p>
           </div>
         </div>
@@ -53,4 +70,4 @@ function page() {
   );
 }
 
-export default page;
+export default Page;
