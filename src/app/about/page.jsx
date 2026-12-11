@@ -13,7 +13,7 @@ function Page() {
           {/* Image */}
           <div className="shrink-0">
             <img
-              src="https://fra.cloud.appwrite.io/v1/storage/buckets/6aa6df5000261e8da0c4/files/6aa6f36c002af0626e27/view?project=6a8afe49000862cfbaf7&impersonateuserid=&mode=admin"
+              src="https://cloud.appwrite.io/v1/storage/buckets/6b1c3b6e0021474fd15a/files/6b1c4a00003b7da5c52f/view?project=6b1c2ae40014679dfedb"
               alt="Aditya"
               className="h-64 w-64 rounded-lg object-cover"
             />
