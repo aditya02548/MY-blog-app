@@ -58,7 +58,7 @@ export default function page() {
 
         {/* Blog Introduction */}
         <section className="border-t border-gray-200 pt-10">
-          <div className="max-w-3xl">
+          <div className="max-w-6xl">
             <h2 className="text-3xl text-center font-semibold tracking-tight text-gray-800">
               What I learn, dream, see, and think.
             </h2>
